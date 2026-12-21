@@ -1,24 +1,30 @@
-export default function make_Pokemon(
-  name,
-  height,
-  weight
-) {
-  const pokemon = document.createElement("div");
-  pokemon.classList.add("pokemon");
-  const ueberschrift = `<h2>${name}</h2>`;
-  const eigenschaften = `<details><summary>Stats des Pokémons</summary>Das Gewicht ist  ${weight} KG | Die grösse ist ${height} CM</details>`;
-  pokemon.innerHTML = ueberschrift + eigenschaften;
-  const Element = document.getElementById("app"); 
-  Element.classList = "Pokemon"
-  Element.appendChild(pokemon);
-  console.log(name, height, weight);
- 
+export default function make_Pokemon(name, height, weight, Bild) {
+  const Seite = document.getElementById("app");
+  
+
+  const Pokemon = document.createElement("div");
+  Pokemon.classList = "Pokemon";
+  Seite.classList = "Raster"
+
+
+  const Titel = document.createElement("h3");
+  Titel.textContent = name;
+
+  const Foto = document.createElement("img");
+  Foto.src = Bild;
+  Foto.alt = name;
+
+  const Pokemon_Infos = document.createElement("details");
+  const Zusammenfassung = document.createElement("summary");
+  Zusammenfassung.textContent = "Infos";
+
+  const DetailsText = document.createElement("p");
+  DetailsText.textContent = `Gewicht: ${weight} | Grösse: ${height}`;
+
+  Pokemon_Infos.append(Zusammenfassung, DetailsText);
+  Pokemon.append(Titel, Foto, Pokemon_Infos);
+  Seite.appendChild(Pokemon);
 }
-
-
-
-
-
 
 
 
@@ -81,7 +87,8 @@ for (let i = 1; i <= 20; i++) {
   
     pokemonApi(i)
       .then((data) => {
-        make_Pokemon(data.name, data.height, data.weight);
+        make_Pokemon(data.name, data.height, data.weight, data.sprites.back_shiny);
+        //console.log(data)
         
       })
       .catch((err) => {
